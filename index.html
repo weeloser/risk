@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Kelly Core V4 // Mobile Fix</title>
+    <title>Kelly Quant V7 // Animated</title>
     <style>
-        /* --- RESET & VARS --- */
         :root {
-            --glass-bg: rgba(20, 20, 23, 0.75); /* Чуть темнее для читаемости */
+            --glass-bg: rgba(20, 20, 23, 0.85);
             --glass-border: rgba(255, 255, 255, 0.08);
             --primary: #3b82f6;
             --danger: #ef4444;
+            --warning: #fbbf24;
             --text-main: #ffffff;
             --text-muted: #a1a1aa;
             --card-radius: 20px;
@@ -26,19 +26,23 @@
             display: flex;
             justify-content: center;
             align-items: flex-start;
-            padding: 12px; /* Меньше отступы от краев экрана */
+            padding: 12px;
             overflow-x: hidden;
         }
 
-        /* --- AMBIENT BG --- */
         .ambient-glow {
             position: fixed; width: 60vw; height: 60vw; border-radius: 50%;
             filter: blur(80px); opacity: 0.3; z-index: -1;
+            animation: pulseGlow 10s infinite alternate;
         }
         .glow-1 { top: -10%; left: -20%; background: radial-gradient(circle, #1d4ed8, transparent); }
         .glow-2 { bottom: -10%; right: -20%; background: radial-gradient(circle, #7c3aed, transparent); }
 
-        /* --- LAYOUT --- */
+        @keyframes pulseGlow {
+            0% { opacity: 0.2; transform: scale(1); }
+            100% { opacity: 0.4; transform: scale(1.1); }
+        }
+
         .container {
             width: 100%;
             max-width: 1000px;
@@ -52,19 +56,26 @@
             .container { grid-template-columns: 1fr 1fr; gap: 24px; padding: 20px; }
         }
 
-        /* --- CARDS --- */
+        /* --- ANIMATED CARDS --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
         .glass-card {
             background: var(--glass-bg);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border: 1px solid var(--glass-border);
             border-radius: var(--card-radius);
-            padding: 20px; /* Уменьшено для мобилок */
+            padding: 20px;
             box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
             display: flex; flex-direction: column;
+            animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
         }
 
-        /* --- HEADER --- */
+        .glass-card:nth-child(2) { animation-delay: 0.1s; }
+
         .header {
             display: flex; justify-content: space-between; align-items: center;
             margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--glass-border);
@@ -72,48 +83,69 @@
         h1 { font-size: 18px; font-weight: 800; letter-spacing: -0.5px; }
         .subtitle { font-size: 10px; color: var(--text-muted); font-weight: 500; letter-spacing: 1px; margin-top: 2px; }
         .badge {
-            font-size: 9px; background: rgba(59, 130, 246, 0.1); color: #60a5fa;
-            padding: 4px 8px; border-radius: 6px; font-weight: 700; border: 1px solid rgba(59, 130, 246, 0.2);
+            font-size: 9px; background: rgba(16, 185, 129, 0.1); color: #34d399;
+            padding: 4px 8px; border-radius: 6px; font-weight: 700; border: 1px solid rgba(16, 185, 129, 0.2);
         }
 
-        /* --- INPUTS --- */
-        .input-group { margin-bottom: 20px; }
+        .input-group { margin-bottom: 20px; transition: all 0.3s ease; }
         .label {
             font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--text-muted);
-            margin-bottom: 8px; letter-spacing: 0.5px;
+            margin-bottom: 8px; letter-spacing: 0.5px; display: flex; justify-content: space-between; align-items: center;
         }
         .input-wrapper {
             position: relative; background: rgba(0,0,0,0.3);
             border: 1px solid var(--glass-border); border-radius: 14px;
+            transition: all 0.2s ease;
+            display: flex; align-items: center;
         }
-        .input-wrapper:focus-within { border-color: var(--primary); background: rgba(0,0,0,0.5); }
+        .input-wrapper:focus-within { 
+            border-color: var(--primary); 
+            background: rgba(0,0,0,0.5); 
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.15);
+            transform: translateY(-1px);
+        }
 
         .currency {
-            position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
-            color: #71717a; font-size: 20px;
+            padding-left: 16px; color: #71717a; font-size: 20px; font-weight: 500; pointer-events: none;
         }
         input[type="number"] {
             width: 100%; background: transparent; border: none; color: #fff;
             font-size: 28px; font-family: monospace; font-weight: 700;
-            padding: 16px 16px 16px 36px;
+            padding: 16px;
         }
+        input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 
-        /* --- DISPLAY AREA --- */
+        .dual-inputs {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+            animation: fadeIn 0.3s ease;
+        }
+        .small-input input { font-size: 18px; padding: 12px; }
+
+        .sl-tabs {
+            display: flex; background: rgba(0,0,0,0.3); border-radius: 8px; padding: 2px; gap: 2px;
+        }
+        .sl-tab {
+            flex: 1; text-align: center; font-size: 9px; padding: 4px; border-radius: 6px; 
+            color: var(--text-muted); cursor: pointer; font-weight: 700; transition: all 0.2s;
+        }
+        .sl-tab.active { background: rgba(255,255,255,0.1); color: #fff; transform: scale(1.02); }
+
         .display-area {
             text-align: center;
             background: radial-gradient(circle at center, rgba(59,130,246,0.08) 0%, transparent 80%);
             border-radius: 16px; padding: 20px 10px; margin-bottom: 20px;
             border: 1px solid rgba(59,130,246,0.1);
+            transition: all 0.3s ease;
         }
         .vol-label { font-size: 10px; color: var(--primary); font-weight: 800; text-transform: uppercase; opacity: 0.8; margin-bottom: 4px; }
         
-        /* Адаптивный шрифт: минимум 48px, максимум 72px */
         .vol-value {
             font-size: clamp(48px, 12vw, 72px); 
             font-weight: 800; color: #fff;
             letter-spacing: -2px; line-height: 1;
             margin: 8px 0;
             text-shadow: 0 0 30px rgba(59, 130, 246, 0.25);
+            transition: color 0.3s ease;
         }
 
         .stats-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 16px; }
@@ -127,52 +159,50 @@
         .text-blue { color: #60a5fa; }
         .text-red { color: #f87171; }
         .text-purple { color: #c084fc; }
+        .text-yellow { color: #fbbf24; }
 
-        /* --- BUTTONS --- */
         .btn {
             width: 100%; background: rgba(255, 255, 255, 0.03);
             border: 1px solid var(--glass-border); border-radius: 12px;
             padding: 14px; color: #d4d4d8; font-size: 12px; font-weight: 600;
             cursor: pointer; display: flex; justify-content: space-between; align-items: center;
-            margin-bottom: 10px; transition: 0.2s;
+            margin-bottom: 10px; transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
         }
-        .btn:active { transform: scale(0.98); background: rgba(255,255,255,0.06); }
+        .btn:active { transform: scale(0.96); background: rgba(255,255,255,0.06); }
+        .btn:hover { background: rgba(255,255,255,0.05); }
         
         .btn.active-blue { background: rgba(59, 130, 246, 0.15); border-color: rgba(59, 130, 246, 0.5); color: #60a5fa; }
         .btn.active-red { background: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.5); color: #f87171; }
+        .btn.active-yellow { background: rgba(251, 191, 36, 0.15); border-color: rgba(251, 191, 36, 0.5); color: #fbbf24; }
 
         .switch-toggle {
             width: 32px; height: 18px; background: rgba(0,0,0,0.5); border-radius: 20px; position: relative;
+            transition: background 0.3s;
         }
         .switch-toggle::after {
             content:''; position: absolute; left: 2px; top: 2px; width: 14px; height: 14px;
-            background: #71717a; border-radius: 50%; transition: 0.2s;
+            background: #71717a; border-radius: 50%; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
-        .active-blue .switch-toggle::after, .active-red .switch-toggle::after { transform: translateX(14px); }
-        .active-blue .switch-toggle::after { background: #60a5fa; }
-        .active-red .switch-toggle::after { background: #f87171; }
+        .active-blue .switch-toggle::after { transform: translateX(14px); background: #60a5fa; }
+        .active-red .switch-toggle::after { transform: translateX(14px); background: #f87171; }
+        .active-yellow .switch-toggle::after { transform: translateX(14px); background: #fbbf24; }
 
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
         .hidden { display: none; }
+        .fade-in { animation: fadeIn 0.3s ease forwards; }
 
-        /* --- FIXED TABLE (Ровная таблица) --- */
         .ladder-wrap { display: flex; flex-direction: column; height: 100%; }
-        
         .table-container {
             border: 1px solid var(--glass-border); border-radius: 12px;
             background: rgba(0,0,0,0.2);
-            overflow: hidden; /* Скрываем внешний скролл */
+            overflow: hidden;
             display: flex; flex-direction: column;
         }
-
-        .table-scroll {
-            overflow-y: auto;
-            max-height: 400px; /* Ограничение высоты, чтобы не растягивало страницу */
-        }
-
-        table { 
-            width: 100%; border-collapse: collapse; table-layout: fixed; /* ФИКС ШИРИНЫ КОЛОНОК */
-        }
-        
+        .table-scroll { overflow-y: auto; max-height: 400px; scroll-behavior: smooth; }
+        table { width: 100%; border-collapse: collapse; table-layout: fixed; }
         th {
             background: rgba(30, 30, 35, 0.95);
             position: sticky; top: 0; z-index: 10;
@@ -181,58 +211,59 @@
             padding: 10px 8px; 
             border-bottom: 1px solid var(--glass-border);
         }
-        /* Первая колонка выровнена влево */
         th:first-child { text-align: left; padding-left: 12px; }
-
-        /* Жесткие ширины колонок */
-        th:nth-child(1) { width: 40%; } /* Диапазон */
-        th:nth-child(2) { width: 20%; } /* N */
-        th:nth-child(3) { width: 20%; } /* Риск */
-        th:nth-child(4) { width: 20%; } /* Инфо */
-
+        th:nth-child(1) { width: 40%; }
+        th:nth-child(2) { width: 20%; }
+        th:nth-child(3) { width: 20%; }
+        th:nth-child(4) { width: 20%; }
         td {
             padding: 10px 8px; border-bottom: 1px solid rgba(255,255,255,0.03);
             color: #d4d4d8; font-family: monospace; font-size: 11px;
             text-align: right; white-space: nowrap;
+            transition: color 0.3s;
         }
         td:first-child { text-align: left; padding-left: 12px; }
-
-        .row-active { background: rgba(59, 130, 246, 0.15); }
+        .row-active { background: rgba(59, 130, 246, 0.15); transition: background 0.3s; }
         .row-active td { color: #fff; font-weight: 700; }
 
-        /* --- PROGRESS --- */
         .progress-section { margin-bottom: 16px; }
         .progress-header { display: flex; justify-content: space-between; font-size: 9px; color: var(--text-muted); margin-bottom: 6px; font-weight: 700; }
         .progress-track { height: 6px; background: rgba(0,0,0,0.4); border-radius: 3px; overflow: hidden; }
-        .progress-fill { height: 100%; background: #3b82f6; width: 0%; transition: width 0.5s; }
+        .progress-fill { height: 100%; background: #3b82f6; width: 0%; transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
 
-        /* --- RULES --- */
         .rules-box {
             font-size: 11px; line-height: 1.4; color: var(--text-muted);
             border-top: 1px solid var(--glass-border); padding-top: 16px; margin-top: auto;
         }
-        .warn-msg { color: #fb923c; font-size: 10px; margin-top: 6px; font-weight: 600; display: none; }
+        .warn-msg { color: #fb923c; font-size: 10px; margin-top: 6px; font-weight: 600; display: none; animation: fadeIn 0.3s; }
+        
+        .sl-preset { display: flex; gap: 8px; margin-top: 8px; animation: fadeIn 0.3s ease; }
+        .sl-btn {
+            background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border);
+            border-radius: 8px; padding: 6px; flex: 1; text-align: center;
+            font-size: 10px; color: var(--text-muted); cursor: pointer; font-weight: 600;
+            transition: all 0.2s;
+        }
+        .sl-btn:hover { background: rgba(255,255,255,0.1); color: #fff; transform: translateY(-2px); }
+        .sl-btn:active { transform: translateY(0); }
     </style>
 </head>
 <body>
 
-    <!-- ФОН -->
     <div class="ambient-glow glow-1"></div>
     <div class="ambient-glow glow-2"></div>
 
     <div class="container">
         
-        <!-- КАРТОЧКА 1: ВВОД -->
         <div class="glass-card">
             <div class="header">
                 <div>
-                    <h1>KELLY CORE</h1>
-                    <div class="subtitle">LOGARITHMIC V4</div>
+                    <h1>KELLY QUANT</h1>
+                    <div class="subtitle">ANIMATED V7</div>
                 </div>
-                <div class="badge">OFFLINE</div>
+                <div class="badge">ONLINE</div>
             </div>
 
-            <!-- Баланс -->
             <div class="input-group">
                 <label class="label">Баланс (PNL)</label>
                 <div class="input-wrapper">
@@ -241,7 +272,45 @@
                 </div>
             </div>
 
-            <!-- Табло -->
+            <div class="input-group">
+                <label class="label">
+                    <span>Stop Loss</span>
+                    <div class="sl-tabs">
+                        <div class="sl-tab active" id="tabPct" onclick="toggleSLMode('pct')">AUTO %</div>
+                        <div class="sl-tab" id="tabPrice" onclick="toggleSLMode('price')">PRICE</div>
+                    </div>
+                </label>
+                
+                <!-- MODE 1: Percent Input -->
+                <div id="slModePct">
+                    <div class="input-wrapper">
+                        <span class="currency">%</span>
+                        <input type="number" id="stopLoss" placeholder="4.5" value="4.5" inputmode="decimal" oninput="calculate()">
+                    </div>
+                    <div class="sl-preset">
+                        <div class="sl-btn" onclick="setSL(2.0)">2.0%</div>
+                        <div class="sl-btn" onclick="setSL(3.5)">3.5%</div>
+                        <div class="sl-btn" onclick="setSL(4.5)">4.5%</div>
+                        <div class="sl-btn" onclick="setSL(6.0)">6.0%</div>
+                    </div>
+                </div>
+
+                <!-- MODE 2: Price Input -->
+                <div id="slModePrice" class="hidden">
+                    <div class="dual-inputs">
+                        <div class="input-wrapper small-input">
+                            <input type="number" id="entryPrice" placeholder="Вход" inputmode="decimal" oninput="calculate()">
+                        </div>
+                        <div class="input-wrapper small-input">
+                            <input type="number" id="stopPrice" placeholder="Стоп" inputmode="decimal" oninput="calculate()">
+                        </div>
+                    </div>
+                    <div style="font-size: 10px; color: var(--text-muted); margin-top: 6px; text-align: right; animation: fadeIn 0.3s;">
+                        Чистое движение: <span id="calcSlDisplay" class="text-blue">0.00%</span>
+                    </div>
+                </div>
+            </div>
+
             <div class="display-area">
                 <div class="vol-label">Рабочий объем</div>
                 <div class="vol-value" id="volDisplay">$0</div>
@@ -249,7 +318,7 @@
 
                 <div class="stats-grid">
                     <div class="stat-box">
-                        <div class="stat-title">Множитель N</div>
+                        <div class="stat-title">Расчетный N</div>
                         <div class="stat-num text-blue" id="nDisplay">0.00</div>
                     </div>
                     <div class="stat-box">
@@ -263,33 +332,39 @@
                 </div>
             </div>
 
-            <!-- Кнопки -->
             <div>
+                <div class="btn" id="lowBtn" onclick="toggleLow()">
+                    <div>
+                        <div style="color:#fbbf24;">LOW Mode</div>
+                        <div style="font-size:9px; opacity:0.6;">Объем / 2</div>
+                    </div>
+                    <div class="switch-toggle"></div>
+                </div>
+
                 <div class="btn" id="tradeBtn" onclick="toggleTrade()">
                     <span>Есть открытая сделка?</span>
                     <div class="switch-toggle"></div>
                 </div>
                 
-                <div id="riskInputContainer" class="hidden" style="margin-bottom:10px; padding:12px; background:rgba(0,0,0,0.3); border-radius:10px;">
+                <div id="riskInputContainer" class="hidden fade-in" style="margin-bottom:10px; padding:12px; background:rgba(0,0,0,0.3); border-radius:10px;">
                     <div class="label" style="margin-bottom:6px;">Риск в сделке ($)</div>
                     <input type="number" id="openRisk" placeholder="0" style="font-size:18px; width:100%; background:transparent; border:none; color:#fff; border-bottom:1px solid #444; padding:4px;" inputmode="decimal" oninput="calculate()">
                 </div>
 
                 <div class="btn" id="recBtn" onclick="toggleRecovery()">
                     <div>
-                        <div style="color:#e4e4e7;">Режим Щита</div>
-                        <div style="font-size:9px; opacity:0.6;">3 стопа подряд</div>
+                        <div style="color:#e4e4e7;">Режим Щита (Recovery)</div>
+                        <div style="font-size:9px; opacity:0.6;">Риск / 2</div>
                     </div>
                     <div class="switch-toggle"></div>
                 </div>
             </div>
         </div>
 
-        <!-- КАРТОЧКА 2: ТАБЛИЦА -->
         <div class="glass-card">
             <div class="ladder-wrap">
                 <div class="header" style="margin-bottom:16px;">
-                    <h1>ЛЕСЕНКА</h1>
+                    <h1>МАТРИЦА РИСКА</h1>
                 </div>
 
                 <div class="progress-section">
@@ -303,31 +378,27 @@
                 </div>
 
                 <div class="table-container">
-                    <!-- Заголовки (фиксированные) -->
                     <table>
                         <thead>
                             <tr>
                                 <th>Диапазон</th>
-                                <th>N</th>
-                                <th>Риск</th>
-                                <th>Инфо</th>
+                                <th>Base N</th>
+                                <th>Target Risk</th>
+                                <th>Mod</th>
                             </tr>
                         </thead>
                     </table>
                     
-                    <!-- Тело (скроллится) -->
                     <div class="table-scroll">
                         <table>
-                            <tbody id="ladderTable">
-                                <!-- JS -->
-                            </tbody>
+                            <tbody id="ladderTable"></tbody>
                         </table>
                     </div>
                 </div>
 
                 <div class="rules-box">
-                    <span class="text-blue" style="font-weight:bold;">Правило Отката:</span><br>
-                    Если баланс упал ниже уровня — сразу возвращай N предыдущего уровня.
+                    <span class="text-blue" style="font-weight:bold;">Logic V7:</span><br>
+                    Анимации, плавные переходы и чистый дизайн. LOW Mode делит итоговый объем пополам.
                 </div>
             </div>
         </div>
@@ -335,29 +406,29 @@
 
     <script>
         const LEVELS = [
-            { max: 100,    n: 1.75, risk: "7.9%", name: "Turbo" },
-            { max: 250,    n: 1.65, risk: "7.4%", name: "Ignit" }, /* Сократил названия для мобилок */
-            { max: 500,    n: 1.55, risk: "7.0%", name: "Launch" },
-            { max: 1000,   n: 1.45, risk: "6.5%", name: "Climb" },
-            { max: 2000,   n: 1.30, risk: "5.8%", name: "Cruise" },
-            { max: 4000,   n: 1.15, risk: "5.2%", name: "Altitude" },
-            { max: 7000,   n: 1.00, risk: "4.5%", name: "Parity" },
-            { max: 12000,  n: 0.85, risk: "3.8%", name: "Defense" },
-            { max: 20000,  n: 0.70, risk: "3.1%", name: "Hedge" },
-            { max: Infinity, n: 0.55, risk: "2.5%", name: "Whale" }
+            { max: 100,    n: 1.75, riskStr: "7.9%", name: "Turbo" },
+            { max: 250,    n: 1.65, riskStr: "7.4%", name: "Ignit" },
+            { max: 500,    n: 1.55, riskStr: "7.0%", name: "Launch" },
+            { max: 1000,   n: 1.45, riskStr: "6.5%", name: "Climb" },
+            { max: 2000,   n: 1.30, riskStr: "5.8%", name: "Cruise" },
+            { max: 4000,   n: 1.15, riskStr: "5.2%", name: "Altitude" },
+            { max: 7000,   n: 1.00, riskStr: "4.5%", name: "Parity" },
+            { max: 12000,  n: 0.85, riskStr: "3.8%", name: "Defense" },
+            { max: 20000,  n: 0.70, riskStr: "3.1%", name: "Hedge" },
+            { max: Infinity, n: 0.55, riskStr: "2.5%", name: "Whale" }
         ];
 
         let isRecovery = false;
+        let isLow = false;
         let isTradeOpen = false;
+        let slMode = 'pct'; // 'pct' or 'price'
 
         const tableBody = document.getElementById('ladderTable');
         let prevMax = 0;
 
-        // Генерация таблицы
         LEVELS.forEach((lvl, idx) => {
             const tr = document.createElement('tr');
             tr.id = `row-${idx}`;
-            // Форматируем числа: 1000 -> 1k для компактности
             const format = (num) => num >= 1000 ? (num/1000 + 'k') : num;
             const pMaxStr = format(prevMax);
             const maxStr = lvl.max === Infinity ? '+' : format(lvl.max);
@@ -366,12 +437,35 @@
             tr.innerHTML = `
                 <td>${range}</td>
                 <td>${lvl.n.toFixed(2)}</td>
-                <td>${lvl.risk}</td>
+                <td style="color:#f87171; font-weight:700;">${lvl.riskStr}</td>
                 <td style="opacity:0.6;">${lvl.name}</td>
             `;
             tableBody.appendChild(tr);
             prevMax = lvl.max;
         });
+
+        function toggleSLMode(mode) {
+            slMode = mode;
+            const tabPct = document.getElementById('tabPct');
+            const tabPrice = document.getElementById('tabPrice');
+            const boxPct = document.getElementById('slModePct');
+            const boxPrice = document.getElementById('slModePrice');
+
+            if(mode === 'pct') {
+                tabPct.classList.add('active');
+                tabPrice.classList.remove('active');
+                boxPct.classList.remove('hidden');
+                boxPct.classList.add('fade-in');
+                boxPrice.classList.add('hidden');
+            } else {
+                tabPrice.classList.add('active');
+                tabPct.classList.remove('active');
+                boxPrice.classList.remove('hidden');
+                boxPrice.classList.add('fade-in');
+                boxPct.classList.add('hidden');
+            }
+            calculate();
+        }
 
         function toggleTrade() {
             isTradeOpen = !isTradeOpen;
@@ -396,9 +490,40 @@
             calculate();
         }
 
+        function toggleLow() {
+            isLow = !isLow;
+            const btn = document.getElementById('lowBtn');
+            if(isLow) btn.classList.add('active-yellow');
+            else btn.classList.remove('active-yellow');
+            calculate();
+        }
+
+        function setSL(val) {
+            document.getElementById('stopLoss').value = val;
+            if(slMode === 'price') toggleSLMode('pct'); 
+            calculate();
+        }
+
         function calculate() {
             const balInput = parseFloat(document.getElementById('balance').value);
             const riskInput = parseFloat(document.getElementById('openRisk').value) || 0;
+            
+            let stopLossPct = 4.5;
+
+            // Logic for SL Mode
+            if(slMode === 'pct') {
+                const val = parseFloat(document.getElementById('stopLoss').value);
+                if(!isNaN(val) && val > 0) stopLossPct = val;
+            } else {
+                const entry = parseFloat(document.getElementById('entryPrice').value);
+                const stop = parseFloat(document.getElementById('stopPrice').value);
+                
+                if(!isNaN(entry) && !isNaN(stop) && entry > 0) {
+                    const diff = Math.abs(entry - stop);
+                    stopLossPct = (diff / entry) * 100;
+                    document.getElementById('calcSlDisplay').innerText = `${stopLossPct.toFixed(2)}%`;
+                }
+            }
 
             if(isNaN(balInput)) {
                 resetUI();
@@ -407,7 +532,6 @@
 
             const workingBal = balInput - riskInput;
             
-            // Логика поиска уровня
             let activeIdx = 0;
             for(let i = 0; i < LEVELS.length; i++) {
                 if(balInput < LEVELS[i].max) {
@@ -417,16 +541,13 @@
             }
             const activeLvl = LEVELS[activeIdx];
 
-            // Подсветка строки
             document.querySelectorAll('tr').forEach(tr => tr.classList.remove('row-active'));
             const row = document.getElementById(`row-${activeIdx}`);
             if(row) {
                 row.classList.add('row-active');
-                // Плавный скролл к активной строке внутри контейнера
                 row.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }
 
-            // Прогресс бар
             const prevLvlMax = activeIdx === 0 ? 0 : LEVELS[activeIdx-1].max;
             const currentLvlMax = activeLvl.max === Infinity ? prevLvlMax * 1.5 : activeLvl.max;
             const range = currentLvlMax - prevLvlMax;
@@ -435,24 +556,34 @@
             document.getElementById('progressBar').style.width = `${progress}%`;
             document.getElementById('targetLabel').innerText = activeLvl.max === Infinity ? "MAX" : `$${activeLvl.max}`;
 
-            // Расчеты
-            let N = activeLvl.n;
-            if(isRecovery) N = N / 2;
+            let targetRiskPct = parseFloat(activeLvl.riskStr);
 
-            const volume = Math.floor(workingBal * N);
-            const riskUSD = volume * 0.045; // 4.5% стоп
-            const riskPct = balInput > 0 ? (riskUSD / balInput * 100) : 0;
+            if(isRecovery) targetRiskPct = targetRiskPct / 2;
 
-            // Вывод
+            const allowedRiskUSD = workingBal * (targetRiskPct / 100);
+            
+            let volume = 0;
+            if(stopLossPct > 0) {
+                volume = Math.floor(allowedRiskUSD / (stopLossPct / 100));
+            }
+
+            if(isLow) {
+                volume = Math.floor(volume / 2);
+            }
+
+            const calculatedN = volume / workingBal;
+
             const volEl = document.getElementById('volDisplay');
             volEl.innerText = `$${volume.toLocaleString()}`;
-            volEl.style.color = isRecovery ? "#f87171" : "#fff";
+            volEl.style.color = isRecovery ? "#f87171" : (isLow ? "#fbbf24" : "#fff");
 
-            document.getElementById('nDisplay').innerText = N.toFixed(2);
-            document.getElementById('riskUsdDisplay').innerText = `$${riskUSD.toFixed(1)}`;
-            document.getElementById('riskPctDisplay').innerText = `${riskPct.toFixed(1)}%`;
+            document.getElementById('nDisplay').innerText = isFinite(calculatedN) ? calculatedN.toFixed(2) + "x" : "0.00x";
+            
+            const realRiskUSD = volume * (stopLossPct / 100);
+            
+            document.getElementById('riskUsdDisplay').innerText = `$${realRiskUSD.toFixed(1)}`;
+            document.getElementById('riskPctDisplay').innerText = `${((realRiskUSD / workingBal) * 100).toFixed(1)}%`;
 
-            // Варнинг
             const warn = document.getElementById('minVolWarn');
             warn.style.display = (volume > 0 && volume < 5) ? 'block' : 'none';
         }
